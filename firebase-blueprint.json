@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile for an authenticated AlgoVision AI user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["python", "c", "cpp", "java", "javascript"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "SavedTrace": {
+      "title": "SavedTrace",
+      "description": "Saved algorithm snippet and analysis metadata owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "language": {
+          "type": "string",
+          "enum": ["python", "c", "cpp", "java", "javascript", "other"]
+        },
+        "detectedLanguageLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "algorithmName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15000
+        },
+        "timeComplexity": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "spaceComplexity": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "overallExplanation": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "language",
+        "detectedLanguageLabel",
+        "algorithmName",
+        "code",
+        "timeComplexity",
+        "spaceComplexity",
+        "overallExplanation",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document isolated under the user's own UID."
+    },
+    "/users/{userId}/savedTraces/{traceId}": {
+      "schema": { "$ref": "#/entities/SavedTrace" },
+      "description": "Saved algorithm snippets and explanations owned exclusively by the user."
+    }
+  }
+}

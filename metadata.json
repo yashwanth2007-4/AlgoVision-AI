@@ -1,0 +1,6 @@
+{
+  "name": "AlgoVision AI",
+  "description": "AI-powered multi-language algorithm visualizer that traces Python, C++, Java, and JavaScript execution step-by-step with live array, pointer, graph, call stack, and memory animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
